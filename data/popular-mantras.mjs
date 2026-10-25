@@ -93,6 +93,19 @@ export const POPULAR_MANTRAS = [
       ['भवं भवानीसहितं नमामि ॥', 'Bhavaṃ bhavānīsahitaṃ namāmi', 'I bow to Shiva together with Bhavani.'],
     ],
   },
+  {
+    slug: 'apasarpantu-te-bhuta', short: 'Apasarpantu Te Bhuta', deityId: 'shiva', intentions: ['protection', 'beginnings', 'devotion'],
+    tagline: 'A preliminary verse asking obstructive beings to depart by Shiva’s command before worship.',
+    intro: 'Apasarpantu Te Bhuta is a bhutoccatana verse, recited before worship to request that any beings who would obstruct it withdraw. It belongs to the preliminary purification of Sandhya Vandanam, and similar verses open many puja manuals. It prepares the place and the mind before the main prayer begins.',
+    note: 'A bhutoccatana verse in the Sandhya Vandanam tradition, attributed to the rishi Vamadeva in the anushtup metre. Versions differ: some read bhūmisaṃsthitāḥ for bhuvi saṃsthitāḥ, and te naśyantu (may they perish) for te gacchantu (may they depart). Some recite it with Om before it. This page shows a single verse, not a complete ritual.',
+    bestTime: 'At the start of daily sandhya or puja, before the main prayers, according to your family tradition.',
+    meaningHi: 'इस भूमि पर स्थित जो भूत (प्राणी) हैं, वे यहाँ से हट जाएँ। जो भूत विघ्न डालने वाले हैं, वे शिव की आज्ञा से चले जाएँ।',
+    meaningHinglish: 'Is bhoomi par sthit jo bhoot (praani) hain, ve yahaan se hat jaayein. Jo bhoot vighna daalne vaale hain, ve Shiva ki aagyaa se chale jaayein.',
+    lines: [
+      ['अपसर्पन्तु ते भूता ये भूता भुवि संस्थिताः ।', 'Apasarpantu te bhūtā ye bhūtā bhuvi saṃsthitāḥ', 'May the beings who dwell upon this ground withdraw;', 'Apasarpantu te bhootaa ye bhootaa bhuvi sansthitaah'],
+      ['ये भूता विघ्नकर्तारस्ते गच्छन्तु शिवाज्ञया ॥', 'Ye bhūtā vighnakartāras te gacchantu śivājñayā', 'may those beings who create obstacles depart by the command of Shiva.', 'Ye bhootaa vighnakartaaras te gachchhantu Shivaagyayaa'],
+    ],
+  },
   // Ganesh
   {
     slug: 'vakratunda-mahakaya', short: 'Vakratunda Mahakaya', deityId: 'ganesh', intentions: ['beginnings', 'devotion', 'learning'],
@@ -191,12 +204,23 @@ export const POPULAR_MANTRAS = [
     meaningHinglish: 'Om. Dum (Durga ka beej akshar). Devi Durga ko namaskaar.',
     lines: [['ॐ दुं दुर्गायै नमः ॥', 'Oṃ duṃ durgāyai namaḥ', 'Om. Duṃ, the seed syllable. Salutations to Durga.', 'Om Dum Durgaayai Namah']],
   },
+  {
+    slug: 'navarna-mantra', short: 'Navarna Mantra', deityId: 'durga', deityName: 'Goddess Chamunda · Durga', intentions: ['protection', 'strength', 'devotion'],
+    tagline: 'The nine-syllable mantra of the Goddess, invoking Mahasaraswati, Mahalakshmi, Mahakali and Chamunda.',
+    intro: 'The Navarna Mantra, om aim hreem kleem chamundayai vichche, is the root mantra of the Chandi Path. Its nine syllables follow Om. Aiṃ, hrīṃ and klīṃ are commonly linked with Mahasaraswati, Mahalakshmi and Mahakali, the three forms of the Goddess in the Devi Mahatmya. Chamunda is the Goddess who overcame the demons Chanda and Munda.',
+    note: `Navarna (nine-syllable) mantra recited with the Devi Mahatmya (Durga Saptashati, Markandeya Purana), especially during Navratri. Interpretations of vicce vary between traditions. Some versions add namaḥ at the end. Formal Navarna japa is often taken up with a teacher’s guidance. ${BEEJ}`,
+    sourceUrl: 'https://www.drikpanchang.com/vedic-mantra/goddesses/durga/mantra/durga-navarna-mantra.html',
+    bestTime: 'During Navratri, before or after reading the Devi Mahatmya, and on Tuesdays and Fridays.',
+    meaningHi: 'ॐ। ऐं (महासरस्वती), ह्रीं (महालक्ष्मी), क्लीं (महाकाली) — इन बीज अक्षरों के साथ देवी चामुण्डा का आवाहन और नमन।',
+    meaningHinglish: 'Om. Aim (Mahaasaraswati), Hreem (Mahaalakshmi), Kleem (Mahaakaali) — in beej aksharon ke saath Devi Chaamundaa ka aavaahan aur naman.',
+    lines: [['ॐ ऐं ह्रीं क्लीं चामुण्डायै विच्चे ॥', 'Oṃ aiṃ hrīṃ klīṃ cāmuṇḍāyai vicce', 'Om. Aiṃ, hrīṃ, klīṃ: seed syllables of Mahasaraswati, Mahalakshmi and Mahakali. An invocation of Chamunda.', 'Om Aim Hreem Kleem Chaamundaayai Vichche']],
+  },
   // Lakshmi
   {
     slug: 'om-shreem-mahalakshmyai-namah', short: 'Om Shreem Mahalakshmyai Namah', deityId: 'lakshmi', intentions: ['prosperity', 'devotion'],
     tagline: 'A short Lakshmi mantra with her seed syllable, śrīṃ.',
     intro: 'Om Shreem Mahalakshmyai Namah is a short japa mantra to Lakshmi. Śrīṃ is her seed syllable, connected with grace, beauty and abundance. It is chanted on Fridays, at Diwali and in daily home worship.',
-    note: `Lakshmi mantra built on the seed syllable śrīṃ. ${BEEJ}`,
+    note: `Lakshmi mantra built on the seed syllable śrīṃ. Some traditions end it with svāhā (Om Shreem Mahalakshmyai Swaha), the ending used for offerings into the sacred fire, instead of namaḥ. ${BEEJ}`,
     bestTime: 'Fridays, evenings after lighting a lamp, and during Diwali.',
     meaningHi: 'ॐ। श्रीं (लक्ष्मी का बीज अक्षर)। महालक्ष्मी को नमस्कार है।',
     meaningHinglish: 'Om. Shreem (Lakshmi ka beej akshar). Mahaalakshmi ko namaskaar.',

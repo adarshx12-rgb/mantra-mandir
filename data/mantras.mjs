@@ -353,6 +353,8 @@ const PURPOSES = {
   'sarva-mangala-mangalye': 'A prayer seeking the Goddess’s refuge, auspicious blessings and fulfilment of worthy aims.',
   'ya-devi-sarvabhuteshu': 'A prayer honouring the Goddess as the power present in every being.',
   'om-dum-durgayai-namah': 'A short invocation of Durga for devotional remembrance of the Goddess.',
+  'navarna-mantra': 'The nine-syllable root mantra of the Chandi Path, invoking the Goddess as Chamunda.',
+  'apasarpantu-te-bhuta': 'A preliminary verse asking obstructive beings to depart by Shiva’s command before worship.',
   'om-shreem-mahalakshmyai-namah': 'A short invocation of Mahalakshmi for devotional worship and remembrance.',
   'mahalakshmi-ashtakam-namastestu': 'An opening verse offering reverence to Mahalakshmi and her divine majesty.',
   'lakshmi-gayatri-mantra': 'A meditation on Mahalakshmi asking for her inspiration and guidance.',
