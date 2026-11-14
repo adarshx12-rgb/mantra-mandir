@@ -77,7 +77,7 @@ ${analytics}
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-<link rel="canonical" href="${url}">
+${extra.includes('name="robots"') ? '' : '<meta name="robots" content="max-image-preview:large">\n'}<link rel="canonical" href="${url}">
 <meta name="theme-color" content="#0c0a1c">
 <meta property="og:type" content="${type}">
 <meta property="og:site_name" content="${esc(SITE.name)}">
@@ -212,7 +212,8 @@ ${footer(up)}
 
 function homePage() {
   const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: HOME_FAQS.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
-  const ld = [faqSchema, { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.url + '/', description: SITE.tagline, inLanguage: ['en', 'hi', 'sa'] },
+  const ld = [faqSchema, { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, alternateName: ['MantraMandir', 'mantramandir.com'], url: SITE.url + '/', description: SITE.tagline, inLanguage: ['en', 'hi', 'sa'] },
+    { '@context': 'https://schema.org', '@type': 'Organization', name: SITE.name, url: SITE.url + '/', logo: `${SITE.url}/favicon-512.png` },
     { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: mantras.map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: m.short, url: `${SITE.url}/${m.slug}/` })) }];
   return `${head({ title: `Hindu Mantras & 108 Mantra Counter | ${SITE.name}`, desc: `Read Gayatri Mantra, Mahamrityunjay Mantra, Krishna and Saraswati prayers with meanings. Use a free 108 mantra counter and save your practice on this device.`, path: '', depth: 0, img: 'ganesha', imgAlt: 'Lord Ganesha in devotional artwork', extra: `<script type="application/ld+json">${JSON.stringify(ld)}</script>\n` })}
 <body class="home">
