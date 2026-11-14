@@ -42,6 +42,9 @@ The owner requested removal of the audio feature. Pages have no player, repeat c
 ## On-page SEO (2026-10-19)
 The four primary search pages have approved supporting keywords, contextual headings and explanations in data/seo.mjs, updated metadata, and their full primary names as H1s. src/home-guide.html supplies an 871-word homepage guide with internal links. Open Graph and Twitter metadata use page-specific images and descriptions; canonical URLs, sitemap and structured data use mantramandir.com. Sources are books/teachings, as confirmed by the owner; no claim that pandits verified the website is made. Additional keywords require owner review. See docs/SEO.md for the approved mapping and implementation scope.
 
+## Favicon (2026-11-14)
+Google search results ignore `data:` URI favicons, so the site showed a generic globe. Icons now live in `assets/favicon/` (ॐ on the deep-indigo circle, drawn with Windows Nirmala UI Bold) and `build.mjs` copies them to the site root: `favicon.ico` (16/32/48), `favicon-96.png` (Google wants a multiple of 48px), `favicon-192.png`, `apple-touch-icon.png`. Keep these URLs stable; Google can take days or weeks to refresh the icon.
+
 ## Verification
 
 ## Information pages and crawler files (2026-10-19)

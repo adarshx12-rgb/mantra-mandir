@@ -14,7 +14,6 @@ const CSS_VERSION = assetVersion('src/style.css');
 const JS_VERSION = assetVersion('src/app.js');
 // Quick links under the home hero button: the four target SEO keywords.
 const HERO_TAGS = ['gayatri-mantra', 'mahamrityunjay-mantra', 'om-krishnaya-vasudevaya-haraye-paramatmane-mantra', 'saraswati-mantra'];
-const FAVICON = `data:image/svg+xml,${encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='32' fill='#1f1646'/><text x='32' y='46' font-size='40' text-anchor='middle' fill='#ffb23e'>ॐ</text></svg>")}`;
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const themeVars = (t) => `--bg:${t.bg};--bg2:${t.bg2};--accent:${t.accent};--accent2:${t.accent2};--text:${t.text};--glow:${t.glow}`;
 const LANGS = [['sa', 'संस्कृत'], ['en', 'Transliteration'], ['hi', 'Hinglish']];
@@ -94,7 +93,10 @@ ${img ? `<meta property="og:image" content="${SITE.url}/art/${img}_web.webp">
 <meta name="twitter:description" content="${esc(desc)}">
 ${img ? `<meta name="twitter:image" content="${SITE.url}/art/${img}_web.webp">
 <meta name="twitter:image:alt" content="${esc(imgAlt)}">` : ''}
-<link rel="icon" href="${FAVICON}">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="${up}css/style.css?v=${CSS_VERSION}">
 <script>${JS_CLASS}</script>
 ${extra}</head>`;
@@ -257,6 +259,7 @@ mkdirSync(`${OUT}/css`, { recursive: true }); mkdirSync(`${OUT}/js`, { recursive
 mkdirSync(`${OUT}/img`, { recursive: true });
 mkdirSync(`${OUT}/art`, { recursive: true });
 for (const file of readdirSync('assets/art').filter((name) => name.endsWith('.webp'))) copyFileSync(`assets/art/${file}`, `${OUT}/art/${file}`);
+for (const file of readdirSync('assets/favicon')) copyFileSync(`assets/favicon/${file}`, `${OUT}/${file}`);
 copyFileSync('src/style.css', `${OUT}/css/style.css`);
 copyFileSync('src/app.js', `${OUT}/js/app.js`);
 // Remove pages for mantras that no longer exist, so deleted entries don't stay published.
