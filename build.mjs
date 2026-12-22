@@ -283,6 +283,8 @@ write(`${OUT}/_headers`, SECURITY_HEADERS + ['/css/*', '/js/*'].map((p) => `${p}
 ]).join(''));
 write(`${OUT}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', ...mantras.map((m) => `${m.slug}/`), ...INFO_PAGES.map((p) => `${p.slug}/`)].map((p) => `<url><loc>${SITE.url}/${p}</loc></url>`).join('\n')}\n</urlset>\n`);
 write(`${OUT}/robots.txt`, `User-agent: *\nAllow: /\nSitemap: ${SITE.url}/sitemap.xml\n`);
+// AdSense seller authorisation: must be served at the domain root.
+write(`${OUT}/ads.txt`, 'google.com, pub-8098497053922477, DIRECT, f08c47fec0942fa0\n');
 
 const llmIndex = `# ${SITE.name}
 
