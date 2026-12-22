@@ -15,17 +15,19 @@
     clearTimeout(toast.h); toast.h = setTimeout(function () { t.classList.remove('show'); }, 2200);
   }
 
-  // Cookie consent: Google Analytics loads only after Accept (window.mmAnalytics in the page head).
+  // Cookie consent: 'all' allows Google Analytics and personalised ads, 'denied' neither.
+  // An older 'granted' covered Analytics only, so those visitors are asked again.
   var consent = $('#consent'), choice = null;
   try { choice = localStorage.getItem('mmconsent'); } catch (e) {}
-  function openConsent() { if (consent) { consent.hidden = false; $('[data-consent="granted"]', consent).focus(); } }
-  if (consent && !choice) consent.hidden = false;
+  function openConsent() { if (consent) { consent.hidden = false; $('[data-consent="all"]', consent).focus(); } }
+  if (consent && choice !== 'all' && choice !== 'denied') consent.hidden = false;
   $$('[data-consent]').forEach(function (b) {
     b.addEventListener('click', function () {
       var v = b.dataset.consent;
       try { localStorage.setItem('mmconsent', v); } catch (e) {}
       consent.hidden = true;
-      if (v === 'granted') { if (window.mmAnalytics) window.mmAnalytics(); return; }
+      if (window.adsbygoogle) window.adsbygoogle.requestNonPersonalizedAds = v === 'all' ? 0 : 1;
+      if (v === 'all') { if (window.mmAnalytics) window.mmAnalytics(); return; }
       if (window.gtag) window.gtag('consent', 'update', { analytics_storage: 'denied' });
       document.cookie.split(';').forEach(function (c) {
         var n = c.split('=')[0].trim();

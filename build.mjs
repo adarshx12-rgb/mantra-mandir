@@ -37,21 +37,42 @@ const analytics = `<!-- Google tag (gtag.js), production host and consent only -
     ga.src = 'https://www.googletagmanager.com/gtag/js?id=${GA_ID}';
     document.head.appendChild(ga);
   };
-  try { if (localStorage.getItem('mmconsent') === 'granted') mmAnalytics(); } catch (e) {}
+  try { if (/^(granted|all)$/.test(localStorage.getItem('mmconsent'))) mmAnalytics(); } catch (e) {}
+</script>`;
+// Google AdSense (Auto ads; formats and placement are set in the AdSense dashboard).
+// Production host only and never on error pages. Ads load for everyone but stay
+// non-personalised unless mmconsent is 'all'. An older 'granted' value covered
+// Analytics only, so it does not count as consent to personalised ads.
+const ADSENSE_PUB = 'pub-8098497053922477';
+const ads = `<!-- Google AdSense, production host only; personalised only after consent -->
+<script>
+  (function () {
+    if (location.hostname !== '${new URL(SITE.url).hostname}') return;
+    var all = false;
+    try { all = localStorage.getItem('mmconsent') === 'all'; } catch (e) {}
+    (window.adsbygoogle = window.adsbygoogle || []).requestNonPersonalizedAds = all ? 0 : 1;
+    var s = document.createElement('script');
+    s.async = true;
+    s.crossOrigin = 'anonymous';
+    s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-${ADSENSE_PUB}';
+    document.head.appendChild(s);
+  })();
 </script>`;
 const JS_CLASS = "document.documentElement.classList.add('js')";
 
-// Security headers for every route. The CSP allows the two inline scripts above by
-// hash (recomputed each build), so editing them needs no manual CSP change. Inline
-// style attributes carry per-mantra theme colours, hence 'unsafe-inline' for styles.
-const scriptHash = (code) => `'sha256-${createHash('sha256').update(code).digest('base64')}'`;
+// Security headers for every route. AdSense serves from changing domains and supports
+// only a per-request nonce policy (needs a server) or a more permissive one, so script,
+// frame, image and connection sources allow any https origin. Do not narrow these to a
+// domain list or add script hashes (a hash disables 'unsafe-inline'): ads would break.
 const CSP = [
   "default-src 'self'",
-  `script-src 'self' ${scriptHash(analytics.match(/<script>([\s\S]*?)<\/script>/)[1])} ${scriptHash(JS_CLASS)} https://*.googletagmanager.com`,
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com",
-  "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
-  "media-src 'self'",
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https:",
+  "style-src 'self' 'unsafe-inline' https:",
+  "img-src 'self' data: https:",
+  "font-src 'self' data: https:",
+  "connect-src 'self' https:",
+  "frame-src 'self' https:",
+  "media-src 'self' blob: https:",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -73,7 +94,7 @@ const head = ({ title, desc, path, depth, img, imgAlt = 'Mantra Mandir devotiona
   return `<!doctype html>
 <html lang="en"><head>
 ${analytics}
-<meta charset="utf-8">
+${extra.includes('content="noindex"') ? '' : `${ads}\n`}<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
@@ -103,7 +124,7 @@ ${extra}</head>`;
 };
 
 const header = (up) => `<a class="skip" href="#main">Skip to content</a><header class="top"><a class="logo" href="${up || './'}"><b aria-hidden="true">ॐ</b>${SITE.name}</a><nav aria-label="Main navigation"><a href="${up || './'}#mantras">All mantras</a><details class="site-menu"><summary>About</summary><div class="site-menu-links">${INFO_PAGES.map(p => `<a href="${up}${p.slug}/">${esc(p.title)}</a>`).join('')}</div></details><span class="chip" id="streak" hidden></span></nav></header>`;
-const footer = (up) => `<footer><a class="logo" href="${up || './'}"><b aria-hidden="true">ॐ</b>${SITE.name}</a><p>A quiet space for daily practice.</p><nav aria-label="Deity collections">${DEITIES.map((d) => `<a href="${up || './'}#deity-${d.id}">${d.name}</a>`).join('')}</nav><nav aria-label="About this website">${INFO_PAGES.map(p => `<a href="${up}${p.slug}/">${esc(p.title)}</a>`).join('')}</nav><p class="small">Your chant progress stays on this device. <button type="button" class="cookie-settings" data-consent-open>Cookie settings</button></p></footer><div class="consent" id="consent" role="region" aria-label="Cookie consent" hidden><p>We use Google Analytics cookies to learn which pages help visitors. They are set only if you accept. <a href="${up}cookie-policy/">Cookie Policy</a></p><div class="consent-actions"><button type="button" class="btn sm" data-consent="granted">Accept</button><button type="button" class="btn sm ghost" data-consent="denied">Decline</button></div></div><div class="toast" id="toast" role="status" aria-live="polite"></div><script src="${up}js/app.js?v=${JS_VERSION}" defer></script>`;
+const footer = (up) => `<footer><a class="logo" href="${up || './'}"><b aria-hidden="true">ॐ</b>${SITE.name}</a><p>A quiet space for daily practice.</p><nav aria-label="Deity collections">${DEITIES.map((d) => `<a href="${up || './'}#deity-${d.id}">${d.name}</a>`).join('')}</nav><nav aria-label="About this website">${INFO_PAGES.map(p => `<a href="${up}${p.slug}/">${esc(p.title)}</a>`).join('')}</nav><p class="small">Your chant progress stays on this device. <button type="button" class="cookie-settings" data-consent-open>Cookie settings</button></p></footer><div class="consent" id="consent" role="region" aria-label="Cookie consent" hidden><p>We show Google ads to support this site. If you accept, Google may use cookies to personalise ads, and Google Analytics cookies help us see which pages are useful. If you decline, ads are not personalised but may still use some cookies. <a href="${up}cookie-policy/">Cookie Policy</a></p><div class="consent-actions"><button type="button" class="btn sm" data-consent="all">Accept</button><button type="button" class="btn sm ghost" data-consent="denied">Decline</button></div></div><div class="toast" id="toast" role="status" aria-live="polite"></div><script src="${up}js/app.js?v=${JS_VERSION}" defer></script>`;
 
 const artwork = (art, alt, up = '', hero = false) => art ? `<picture${hero ? ' class="hero-art"' : ''}><source media="(max-width: 640px)" srcset="${up}art/${art}_mob.webp"><img src="${up}art/${art}_web.webp" alt="${esc(alt)}" width="1600" height="905" ${hero ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture>` : `<div class="symbolic-art${hero ? ' hero-art' : ''}" aria-hidden="true"><span>ॐ</span></div>`;
 
@@ -244,7 +265,7 @@ function infoPage(page) {
   const url = `${SITE.url}/${page.slug}/`;
   const ld = { '@context': 'https://schema.org', '@type': page.type, name: page.title, description: page.desc, url, isPartOf: { '@type': 'WebSite', name: SITE.name, url: `${SITE.url}/` } };
   return `${head({ title: `${page.title} | ${SITE.name}`, desc: page.desc, path: `${page.slug}/`, depth: 1, img: 'ganesha', imgAlt: 'Lord Ganesha in devotional artwork', extra: `<script type="application/ld+json">${JSON.stringify(ld)}</script>` })}
-<body>${header('../')}<main id="main" class="wrap info-page"><a href="../">Home</a><h1>${esc(page.title)}</h1><p class="small">Last updated: 19 October 2026</p>
+<body>${header('../')}<main id="main" class="wrap info-page"><a href="../">Home</a><h1>${esc(page.title)}</h1><p class="small">Last updated: ${page.updated || '19 October 2026'}</p>
 ${page.sections.map(([title, body]) => `<section><h2>${esc(title)}</h2><p>${esc(body)}</p></section>`).join('')}
 ${page.slug === 'contact-us' ? `<p class="contact-address">${CONTACT.active ? `<a href="mailto:${esc(CONTACT.email)}">${esc(CONTACT.email)}</a>` : `${esc(CONTACT.email)} <span class="small">— not yet active</span>`}</p>` : '<p><a href="../contact-us/">Contact Us</a></p>'}
 </main>${footer('../')}</body></html>`;
@@ -284,7 +305,7 @@ write(`${OUT}/_headers`, SECURITY_HEADERS + ['/css/*', '/js/*'].map((p) => `${p}
 write(`${OUT}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', ...mantras.map((m) => `${m.slug}/`), ...INFO_PAGES.map((p) => `${p.slug}/`)].map((p) => `<url><loc>${SITE.url}/${p}</loc></url>`).join('\n')}\n</urlset>\n`);
 write(`${OUT}/robots.txt`, `User-agent: *\nAllow: /\nSitemap: ${SITE.url}/sitemap.xml\n`);
 // AdSense seller authorisation: must be served at the domain root.
-write(`${OUT}/ads.txt`, 'google.com, pub-8098497053922477, DIRECT, f08c47fec0942fa0\n');
+write(`${OUT}/ads.txt`, `google.com, ${ADSENSE_PUB}, DIRECT, f08c47fec0942fa0\n`);
 
 const llmIndex = `# ${SITE.name}
 

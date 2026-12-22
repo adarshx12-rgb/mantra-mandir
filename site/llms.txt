@@ -13,7 +13,7 @@ The website is for devotional reading and practice. Source notes identify refere
 
 ## Website information
 - [About Us](https://mantramandir.com/about-us/): Learn about Mantra Mandir, its devotional sources, meanings and simple tools for daily chanting.
-- [Privacy Policy](https://mantramandir.com/privacy-policy/): How Mantra Mandir handles browser storage, saved chant counts, Google Analytics, external links and contact information.
+- [Privacy Policy](https://mantramandir.com/privacy-policy/): How Mantra Mandir handles browser storage, saved chant counts, Google ads and Analytics, external links and contact information.
 - [Cookie Policy](https://mantramandir.com/cookie-policy/): Which cookies and browser storage Mantra Mandir uses, why, how long they last and how to control them.
 - [Terms & Conditions](https://mantramandir.com/terms-and-conditions/): Terms for using Mantra Mandir’s devotional texts, explanations and browser-based chanting tools.
 - [Contact Us](https://mantramandir.com/contact-us/): Contact Mantra Mandir for text corrections, website issues, attribution and permissions questions.
